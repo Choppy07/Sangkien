@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Demo hai sáng kiến</title>
+<meta name="claude:search" content="Bản demo bấm thử của hai công cụ về bảo vệ dữ liệu cá nhân. Sáng kiến 1 rà báo cáo đơn vị nộp: nhận ra Mẫu số 09 hay 10, tìm chỗ thiếu và chỗ khai không khớp, trả lại để sửa, theo dõi các đơn vị. Sáng kiến 2 đánh giá năng lực nhân sự: làm trắc nghiệm, chấm phỏng vấn, xem kết quả và bảng đơn vị. Hai thẻ lớn xanh lá và xanh dương, dữ liệu giả lập.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#131615);--ink:light-dark(#17201c,#eef2f0);--mo:light-dark(#56635d,#a9b5af);--vien:light-dark(#cfd6d2,#3a423e);--giay:light-dark(#f3f4f2,#1e2321);
+--k1:#00623b;--k2:#1d4289;--n1:light-dark(#dcefe4,#12352a);--n2:light-dark(#dfe7f6,#182a4d);
+--c:var(--k1);--n:var(--n1);--ct:light-dark(#00623b,#7fd3aa);
+--do:light-dark(#a3200f,#ffaa9c);--nd:light-dark(#fbdcd7,#4d1d16);--va:light-dark(#6e4a00,#f5cd76);--nv:light-dark(#ffecbd,#45340c);--ho:light-dark(#85175a,#ffa9d6);--nh:light-dark(#f7d5e7,#4b1636);--xa:light-dark(#0b5a2c,#93dcae);--nx:light-dark(#d8f0df,#153d25)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body[data-sk="2"]{--c:var(--k2);--n:var(--n2);--ct:light-dark(#1d4289,#a5c1ff)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro","Segoe UI",Arial,sans-serif;overflow-x:clip}
+header,main,footer{padding-inline:max(4vw,16px)}header>*,main>*,footer>*{max-width:1240px;margin-inline:auto}
+header{padding-block:22px 18px}h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 6px;font-weight:700}
+h2{font-size:24px;line-height:1.25;margin:0 0 6px}h3{font-size:17px;margin:0 0 6px}p{margin:0 0 12px;max-width:70ch}.mo{color:var(--mo);font-size:14.5px}
+.hai{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.hai button{font:inherit;text-align:left;border:0;border-radius:0;cursor:pointer;padding:22px max(4vw,16px) 24px;color:var(--ink);display:flex;flex-direction:column;justify-content:flex-start}
+.hai button:nth-child(1){background:var(--n1)}.hai button:nth-child(2){background:var(--n2)}
+.hai button[aria-selected=true]{color:#fff}.hai button:nth-child(1)[aria-selected=true]{background:var(--k1)}.hai button:nth-child(2)[aria-selected=true]{background:var(--k2)}
+.hai b{display:block;font-size:clamp(20px,3vw,32px);line-height:1.15;margin-bottom:4px}.hai strong{display:block;font-size:clamp(16px,2vw,20px);line-height:1.3;font-weight:600;margin-bottom:12px}
+.hai span{display:block;font-size:14.5px;line-height:1.5}.hai i{font-style:normal;font-weight:600}
+nav{background:var(--c);color:#fff;padding:0 max(4vw,16px)}nav ol{list-style:none;margin:0 auto;padding:12px 0;max-width:1240px;display:flex;flex-wrap:wrap;gap:8px}
+nav button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 16px;border-radius:6px;border:1px solid #ffffff80;background:none;color:#fff;cursor:pointer}nav button[aria-current]{background:#fff;color:var(--c)}
+main{padding-block:30px 48px}
+.nut{font:inherit;font-weight:600;min-height:44px;padding:9px 20px;border-radius:6px;border:1px solid var(--ct);background:none;color:var(--ct);cursor:pointer}.nut.chinh{background:var(--c);border-color:var(--c);color:#fff}
+:focus-visible{outline:3px solid #e0a100;outline-offset:2px}
+.hang{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:22px 0 0}
+.ai{display:inline-block;background:var(--n);color:var(--ink);padding:4px 12px;border-radius:4px;font-size:14.5px;font-weight:500;margin-bottom:14px}
+.to{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.giay{background:var(--giay);padding:20px;border-top:6px solid var(--c)}.giay h3 small{display:block;font-weight:400;color:var(--mo);font-size:14px}.giay dl{margin:12px 0 0}.giay dt{font-size:14px;color:var(--mo)}.giay dd{margin:0 0 11px;font-weight:500}
+.loc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.loc button{font:inherit;font-size:15px;min-height:44px;padding:6px 14px;border-radius:6px;border:2px solid transparent;cursor:pointer;color:var(--ink);background:var(--giay)}.loc button[aria-pressed=true]{border-color:currentColor}
+.tt{font-size:14px;font-weight:600;padding:3px 10px;border-radius:4px;white-space:nowrap}
+.mt,.loc .mt{background:var(--nh);color:var(--ho)}.th,.loc .th{background:var(--nd);color:var(--do)}.lr,.loc .lr{background:var(--nv);color:var(--va)}.du,.loc .du{background:var(--nx);color:var(--xa)}
+details{border-bottom:1px solid var(--vien)}summary{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:14px 0;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary b{flex:1 1 260px;font-weight:600}summary em{font-style:normal;font-size:14px;color:var(--mo);width:120px}
+.trong{padding:0 0 20px}.ss{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 14px}.ss div{background:var(--giay);padding:12px 14px}.ss small{display:block;color:var(--mo);font-size:14px}
+label{font-weight:600;font-size:15px;display:block}select,input[type=text]{font:inherit;font-weight:400;display:block;width:100%;min-height:44px;margin-top:4px;padding:8px 10px;border:1px solid var(--mo);border-radius:6px;background:var(--bg);color:var(--ink)}
+.duyet{display:grid;grid-template-columns:180px minmax(0,1fr) auto;gap:12px;align-items:end}
+.phieu{background:var(--giay);padding:clamp(18px,4vw,44px);max-width:900px;margin-inline:0}.phieu h3{font-size:22px;text-align:center;margin-bottom:4px}.phieu>p{max-width:none}.phieu ol{padding-left:22px}.phieu li{margin-bottom:14px}
+fieldset{border:0;border-top:1px solid var(--vien);margin:0;padding:18px 0}legend{float:left;width:100%;font-weight:600;font-size:17px;margin-bottom:8px}legend small{display:block;color:var(--ct);font-size:14px}
+.chon{clear:both;display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:16px;padding:10px 12px;margin-top:6px;border-radius:6px;background:var(--giay);cursor:pointer}.chon:has(:checked){background:var(--n);font-weight:500}.chon input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--ct);flex:none}
+.pv{border-top:1px solid var(--vien);padding:18px 0;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:10px 32px}.pv p{margin:0}.pv input{width:100%;height:44px;accent-color:var(--ct)}.pv output{font-size:24px;font-weight:700}
+.kq{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;margin-top:8px}.lon{background:var(--c);color:#fff;padding:26px}.lon b{display:block;font-size:72px;line-height:1;font-weight:700}.lon strong{display:block;font-size:24px;margin:12px 0 6px}.lon p{margin:0}
+.th-b{margin-bottom:18px}.th-b div{display:flex;justify-content:space-between;gap:12px;font-weight:600}.th-b u{display:block;position:relative;height:22px;background:var(--giay);margin-top:5px;text-decoration:none}.th-b u i{display:block;height:100%;background:var(--ct)}.th-b u i.yeu{background:light-dark(#c8371f,#ff8a75)}.th-b u::after{content:"";position:absolute;left:60%;top:-4px;bottom:-4px;border-left:3px solid var(--ink)}
+.dt{margin-top:34px}.dt ul{padding-left:20px;margin:0}.dt li{margin-bottom:10px;max-width:80ch}
+table{width:100%;border-collapse:collapse;margin-top:16px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--vien)}th{font-size:14.5px;border-bottom:2px solid var(--ct)}td{font-variant-numeric:tabular-nums}td.yeu{background:var(--nd);color:var(--do);font-weight:700}
+footer{padding-block:20px 32px;border-top:1px solid var(--vien)}footer p{margin:0}
+@media(max-width:800px){.to,.kq,.pv{grid-template-columns:minmax(0,1fr)}.duyet{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--vien)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:4px 8px}.stack td::before{content:attr(data-l);color:var(--mo);font-weight:400}.stack td:first-child::before{content:none}}
+@media(max-width:480px){.hai button{padding:16px 12px}nav button{padding:8px 12px}}
+.tep{display:flex;flex-direction:column}.tep .nut{margin-top:auto}.tep[data-chon]{background:var(--n)}.nhan{margin-top:20px;padding:16px 20px}.nhan b{font-size:20px}.nhan p{margin:4px 0 0;color:var(--ink)}
+</style></head><body data-sk="1">
+<header><h1>Hai sáng kiến, hai công cụ riêng</h1>
+<p class="mo" style="margin:0">Bấm chọn một sáng kiến rồi làm theo từng bước. Công ty, nhân sự, số liệu và câu hỏi trong bản demo đều là giả lập.</p></header>
+<div class="hai" role="tablist" aria-label="Chọn sáng kiến">
+<button role="tab" id="t1" data-sk="1"><b>Sáng kiến 1</b><strong>Rà soát báo cáo các đơn vị nộp</strong><span><i>Kiểm tra:</i> giấy tờ</span><span><i>Đưa vào:</i> báo cáo đã điền theo Mẫu số 09 hoặc 10</span><span><i>Nhận ra:</i> chỗ thiếu, chỗ khai không khớp</span></button>
+<button role="tab" id="t2" data-sk="2"><b>Sáng kiến 2</b><strong>Đánh giá năng lực nhân sự chuyên trách</strong><span><i>Kiểm tra:</i> con người</span><span><i>Đưa vào:</i> bài trắc nghiệm, điểm phỏng vấn</span><span><i>Nhận ra:</i> ai đáp ứng, ai cần học thêm gì</span></button></div>
+<nav aria-label="Các bước"><ol id="buoc"></ol></nav>
+<main id="than" tabindex="-1" style="outline:0"></main>
+<footer><p class="mo">Demo rút gọn để xem cách dùng. Bản cài nội bộ đọc file thật, có đăng nhập, phân quyền và xuất Word, Excel.</p></footer>
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),so=n=>String(Math.round(n*10)/10).replace('.',',');
+const BUOC={1:['Bước 1: Đơn vị nộp báo cáo','Bước 2: Xem chỗ thiếu, chỗ sai','Bước 3: Trả lại và nộp lại','Bước 4: Theo dõi các đơn vị'],2:['Bước 1: Làm trắc nghiệm','Bước 2: Chấm phỏng vấn','Bước 3: Kết quả cá nhân','Bước 4: Toàn đơn vị']};
+const TT={mt:'Không khớp',th:'Thiếu',lr:'Cần làm rõ',du:'Đủ'};
+const TEP=[
+{ten:'Bao cao gui tin nhan.docx',mo:'Hoạt động gửi tin nhắn cho khách hàng',mau:'10',ly:'Bảng trong tệp có đủ 38 mục của Mẫu số 10. Công cụ dùng tiêu chí của Mẫu số 10 để rà.',o:[['Mục II.1','Số lượng: 50.000 khách hàng'],['Mục II.3','Khai 05 loại dữ liệu, mới tích 3 ô'],['Mục II.5','Lưu trữ 05 năm'],['Mục II.10','Chuyển ra nước ngoài: Không']]},
+{ten:'Bao cao chuyen du lieu.docx',mo:'Sao lưu danh sách khách hàng ở nước ngoài',mau:'09',ly:'Bảng trong tệp có đủ 42 mục của Mẫu số 09. Công cụ dùng tiêu chí của Mẫu số 09 để rà.',o:[['Mục II.1','Số lượng: 70.000 khách hàng'],['Mục II.4','Lưu trữ [bổ sung thời hạn]'],['Mục II.6','Chuyển giao dữ liệu: Không'],['Phần B.II','Bên nhận: Cloud Mẫu, chưa ghi mã số']]},
+{ten:'Hop dong dich vu.docx',mo:'Đơn vị gửi nhầm hợp đồng',mau:'',ly:'Tệp không có các mục của Mẫu số 09 hoặc Mẫu số 10. Công cụ không nhận và báo ngay cho đơn vị.',o:[['Điều 1','Phạm vi dịch vụ'],['Điều 2','Giá và thanh toán'],['Điều 3','Trách nhiệm hai bên']]}];
+const LOI10=[
+['Mục II.3','Mô tả có ngày sinh nhưng bảng loại dữ liệu chưa tích','mt','Hai mục trong cùng báo cáo nói khác nhau.',[['Mục II.2','Hệ thống thu thập họ tên, số điện thoại, ngày sinh'],['Mục II.3','Ô "Ngày sinh" chưa tích']],'Tích ô ngày sinh, hoặc bỏ ngày sinh khỏi phần mô tả.','Đã tích ô ngày sinh'],
+['Mục II.3','Tổng số loại dữ liệu không bằng số ô đã tích','mt','Số khai và số ô tích lệch nhau.',[['Phần khai','05 loại'],['Phần ô tích','3 ô']],'Sửa lại con số hoặc tích đủ ô.','Khai 04 loại, tích 4 ô'],
+['Mục II.5','Thời hạn lưu trữ ghi không giống nhau','mt','Một báo cáo nhưng có hai thời hạn.',[['Mục II.5','05 năm'],['Mục II.2','Lưu 10 năm']],'Thống nhất một thời hạn lưu trữ.','Cả hai mục đều ghi 05 năm'],
+['Mục II.10','Ghi không chuyển ra nước ngoài nhưng máy chủ ở nước ngoài','mt','Lựa chọn ở mục II.10 trái với phần mô tả.',[['Mục II.10','Không'],['Mục II.2','Máy chủ đặt tại Singapore']],'Khai lại mục II.10 và nộp thêm báo cáo Mẫu số 09.','Đã chọn Có và nộp thêm Mẫu số 09'],
+['Phần B','Công ty Hoa Sen có trong mô tả nhưng chưa khai','mt','Bên này nhận dữ liệu nhưng không có trong danh sách các bên.',[['Mục II.2','Công ty Hoa Sen gửi tin dự phòng'],['Phần B','Chỉ có Công ty Sao Mai']],'Thêm Công ty Hoa Sen vào Phần B.','Đã thêm Công ty Hoa Sen'],
+['Mục II.6','Quy định về xóa, hủy dữ liệu','th','Mục này đang để trống.',[['Mục II.6','(để trống)']],'Điền cách xóa, hủy và thời điểm thực hiện.','Xóa khi hết 05 năm, có biên bản'],
+['Mục I.3','Điện thoại','du','Đã có thông tin.',[['Mục I.3','024 0000 0000']],'',''],
+['Mục II.11','Biện pháp bảo vệ dữ liệu','du','Đã có nội dung.',[['Mục II.11','Mã hóa, phân quyền, sao lưu']],'','']];
+const LOI09=[
+['Mục II.6','Ghi không chuyển giao nhưng có thu phí chuyển giao','mt','Hai lựa chọn trong cùng mục trái nhau.',[['Chuyển giao dữ liệu','Không'],['Chuyển giao có thu phí','Có']],'Chọn lại cho đúng thực tế.','Cả hai đều chọn Không'],
+['Mục III.3','Số lượng khách hàng ghi không giống nhau','mt','Hai mục ghi hai con số.',[['Mục II.1','70.000 khách hàng'],['Mục III.3','90.000 khách hàng']],'Thống nhất số lượng.','Cả hai mục ghi 50.000'],
+['So với Mẫu số 10','Số lượng chuyển đi lớn hơn số đang xử lý','mt','Đơn vị nộp cả hai mẫu nên công cụ so hai báo cáo với nhau.',[['Báo cáo Mẫu số 10','50.000 khách hàng'],['Báo cáo Mẫu số 09','70.000 khách hàng']],'Kiểm tra lại số lượng ở cả hai báo cáo.','Hai báo cáo cùng ghi 50.000'],
+['Mục II.4','Quy định về lưu trữ dữ liệu','th','Còn chỗ trong ngoặc vuông chưa điền.',[['Mục II.4','Lưu trữ [bổ sung thời hạn]']],'Điền thời hạn lưu trữ cụ thể.','Lưu trữ 05 năm'],
+['Phần B.II','Bên nhận dữ liệu thiếu mã số và số hợp đồng','th','Dòng này mới có tên.',[['Phần B.II','Cloud Mẫu, các cột còn lại để trống']],'Điền mã số và số hợp đồng với bên nhận.','Đã điền đủ các cột'],
+['Mục I.6','Email','du','Đã có thông tin.',[['Mục I.6','lienhe@donvi.test']],'',''],
+['Mục II.9','Biện pháp bảo vệ dữ liệu','du','Đã có nội dung.',[['Mục II.9','Mã hóa, phân quyền']],'','']];
+const TS={cho:['Chờ cán bộ xem','lr'],tra:['Đã trả lại để sửa','th'],lai:['Đã nộp lại, chờ xem','lr'],dat:['Đã đạt','du'],chua:['Chưa nộp','th']};
+const NH=['Pháp luật','Quản trị rủi ro','Biện pháp kỹ thuật','Xử lý tình huống'];
+const CH=[
+[0,'Khách hàng không trả lời khi được hỏi xin phép dùng dữ liệu. Hiểu thế nào?',['Coi như đồng ý','Không được coi là đồng ý','Đồng ý sau 3 ngày'],1],
+[0,'Khi thu thập dữ liệu, cần cho khách hàng biết điều gì?',['Mục đích sử dụng dữ liệu','Chỉ cần tên phần mềm','Không cần nói gì'],0],
+[1,'Rủi ro nào cần xử lý trước?',['Dễ xảy ra và gây hại lớn','Khó xảy ra và gây hại nhỏ','Rủi ro mới được ghi gần nhất'],0],
+[1,'Phòng đổi mục đích dùng dữ liệu khách hàng. Việc cần làm là gì?',['Dùng luôn vì dữ liệu đã có sẵn','Chờ đến kỳ báo cáo năm','Đánh giá lại tác động trước khi dùng'],2],
+[2,'Một nhân viên chuyển sang phòng khác. Quyền xem dữ liệu cũ xử lý ra sao?',['Giữ lại để hỗ trợ phòng cũ','Thu hồi ngay','Để hết năm rồi rà soát'],1],
+[2,'Cần dữ liệu để thử phần mềm mới. Nên dùng gì?',['Dữ liệu giả lập hoặc đã che','Bản sao dữ liệu thật','Dữ liệu thật của vài người'],0],
+[3,'Bạn gửi nhầm danh sách khách hàng ra ngoài. Làm gì trước?',['Xóa email đã gửi và im lặng','Chờ xem có ai phản ánh','Báo ngay bộ phận phụ trách và tìm cách thu hồi'],2],
+[3,'Khách hàng yêu cầu xóa dữ liệu của họ. Làm thế nào?',['Xóa ngay mà không cần kiểm tra','Tiếp nhận, xác minh, kiểm tra nghĩa vụ lưu trữ rồi trả lời','Từ chối vì hệ thống không hỗ trợ'],1]];
+const PV=['Khi nào cần xin sự đồng ý của khách hàng?','Bạn đánh giá rủi ro của một hoạt động mới như thế nào?','Bạn kiểm tra quyền truy cập dữ liệu ra sao?','Kể các bước xử lý khi xảy ra lộ dữ liệu.'];
+const HOC=['Ôn các quyền của khách hàng và điều kiện của sự đồng ý.','Học cách nhận diện, chấm mức rủi ro và lập hồ sơ đánh giá tác động.','Học về phân quyền, mã hóa và che dữ liệu.','Diễn tập xử lý sự cố lộ dữ liệu và yêu cầu của khách hàng.'];
+const NG=[['Nhân sự B',[95,80,72,85]],['Nhân sự C',[70,45,82,90]],['Nhân sự D',[55,50,75,60]],['Nhân sự E',[88,68,90,78]]];
+const goc=()=>({sk:1,b:{1:1,2:1},f:-1,tt:'cho',loc:'',mo:0,d:{},tl:[1,0,0,1,1,0,null,null],pv:[8,5,7,6]});
+let S=goc();
+const co=()=>S.f>=0&&!!TEP[S.f].mau,sach=()=>S.tt==='lai'||S.tt==='dat',L=()=>S.f===1?LOI09:LOI10,kl=i=>sach()?'du':S.d[i]?.k||L()[i][2],dem=k=>L().filter((_,i)=>kl(i)===k).length,nd=()=>sach()?L().length:Object.keys(S.d).length;
+const chua=()=>`<h2>Chưa có báo cáo nào được nhận</h2><p>Hãy quay lại bước 1 và nộp một báo cáo đúng Mẫu số 09 hoặc 10.</p><div class="hang"><button class="nut chinh" data-di="1">Về bước 1</button></div>`;
+const diem=()=>{const n=NH.map((_,g)=>{const q=CH.map((c,i)=>[c,i]).filter(([c])=>c[0]===g);return .6*100*q.filter(([c,i])=>S.tl[i]===c[3]).length/q.length+.4*10*S.pv[g]});return n};
+const tb=a=>a.reduce((x,y)=>x+y,0)/a.length,xl=n=>tb(n)<70?['Chưa đáp ứng','th']:n.some(x=>x<60)?['Đáp ứng một phần','lr']:['Đáp ứng','du'];
+const V={
+11:()=>{const x=TEP[S.f];return`<span class="ai">Người làm: đơn vị nộp báo cáo</span><h2>Chọn một tệp để nộp thử</h2><p>Việc đầu tiên công cụ làm là xem tệp theo Mẫu số 09 hay Mẫu số 10. Đơn vị không phải tự khai.</p><div class="to">${TEP.map((t,i)=>`<section class="giay tep"${S.f===i?' data-chon':''}><h3>${t.mo}<small>${t.ten}</small></h3><dl>${t.o.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl><button class="nut" data-tep="${i}" aria-pressed="${S.f===i}">${S.f===i?'Đang chọn tệp này':'Chọn tệp này'}</button></section>`).join('')}</div>
+<div id="nhan" role="status">${x?`<div class="nhan ${x.mau?'du':'th'}"><b>${x.mau?'Nhận ra: Mẫu số '+x.mau:'Không nhận tệp này'}</b><p>${x.ly}</p></div>`:''}</div>${co()?'<div class="hang"><button class="nut chinh" data-di="2">Nộp báo cáo và xem kết quả</button></div>':''}`},
+12:()=>{if(!co())return chua();const l0=L(),n=l0.length-dem('du');return`<span class="ai">Người làm: cán bộ rà soát</span><h2>${n?`Tìm thấy ${n} chỗ cần sửa`:'Không còn chỗ cần sửa'}</h2><p>Báo cáo Mẫu số ${TEP[S.f].mau}: ${TEP[S.f].mo.toLowerCase()}. ${sach()?'Đây là bản đơn vị đã sửa và nộp lại.':`Công cụ so các mục trong chính báo cáo này với nhau. Máy chỉ gợi ý, cán bộ là người kết luận. Đã duyệt ${nd()}/${l0.length} dòng.`}</p>
+<div class="loc"><button data-loc="" aria-pressed="${!S.loc}">Tất cả ${l0.length}</button>${Object.keys(TT).map(k=>`<button class="${k}" data-loc="${k}" aria-pressed="${S.loc===k}">${TT[k]} ${dem(k)}</button>`).join('')}</div>
+${l0.map((l,i)=>S.loc&&kl(i)!==S.loc?'':`<details data-i="${i}"${S.mo===i?' open':''}><summary><em>${l[0]}</em><b>${l[1]}</b><span class="tt ${kl(i)}">${TT[kl(i)]}</span><span class="mo">${sach()&&l[6]?'Đã sửa':S.d[i]?'Đã duyệt':'Máy gợi ý'}</span></summary><div class="trong">${sach()&&l[6]?`<div class="ss"><div><small>Bản nộp lại</small>${l[6]}</div></div>`:`<p>${l[3]}</p><div class="ss">${l[4].map(x=>`<div><small>${x[0]}</small>${x[1]}</div>`).join('')}</div>`}
+${sach()?'':`<div class="duyet"><label>Kết luận<select id="k${i}">${Object.keys(TT).map(k=>`<option value="${k}"${kl(i)===k?' selected':''}>${TT[k]}</option>`).join('')}</select></label><label>Yêu cầu đơn vị sửa<input type="text" id="g${i}" value="${esc(S.d[i]?.g??l[5])}"></label><button class="nut chinh" data-duyet="${i}">${S.d[i]?'Lưu lại':'Duyệt dòng này'}</button></div>`}</div></details>`).join('')}
+<div class="hang"><button class="nut chinh" data-di="3">Sang bước 3</button>${nd()<l0.length?'<button class="nut" data-het>Duyệt hết theo gợi ý</button>':''}</div>`},
+13:()=>{if(!co())return chua();const l0=L(),c=l0.map((l,i)=>[l,i]).filter(([,i])=>kl(i)!=='du'),n=l0.length-nd(),x=TS[S.tt];
+if(sach())return`<span class="ai">Người làm: cán bộ rà soát</span><h2>${S.tt==='dat'?'Báo cáo đã đạt':'Đơn vị đã nộp lại, không còn lỗi'}</h2><p>Công cụ rà lại từ đầu mỗi lần đơn vị nộp. Bản nộp trước vẫn được giữ để đối chiếu.</p><p><span class="tt ${x[1]}">${x[0]}</span></p><div class="hang">${S.tt==='dat'?'':'<button class="nut chinh" data-tt="dat">Xác nhận đạt</button>'}<button class="nut${S.tt==='dat'?' chinh':''}" data-di="4">Xem bảng theo dõi</button></div>`;
+return`<span class="ai">Người nhận: đơn vị nộp báo cáo</span><h2>Nội dung trả lại cho đơn vị</h2><p>${n?`Còn ${n} dòng cán bộ chưa duyệt, đây mới là bản nháp.`:'Tất cả các dòng đã được cán bộ duyệt.'} <span class="tt ${x[1]}">${x[0]}</span></p><article class="phieu"><h3>Phiếu rà soát báo cáo Mẫu số ${TEP[S.f].mau}</h3><p style="text-align:center">${TEP[S.f].mo}</p>${c.length?`<ol>${c.map(([l,i])=>`<li><b>${l[0]}. ${l[1]}</b> <span class="tt ${kl(i)}">${TT[kl(i)]}</span><br>${esc(S.d[i]?.g??l[5])||'Chưa ghi yêu cầu.'}</li>`).join('')}</ol>`:'<p>Báo cáo không còn chỗ cần sửa.</p>'}</article><div class="hang">${!c.length?'<button class="nut chinh" data-tt="dat">Xác nhận đạt</button>':S.tt==='tra'?'<button class="nut chinh" data-tt="lai">Đóng vai đơn vị: nộp bản đã sửa</button>':n?'<button class="nut chinh" data-di="2">Quay lại duyệt</button>':'<button class="nut chinh" data-tt="tra">Trả lại đơn vị</button>'}</div>`},
+14:()=>{const l=co()?[['Đơn vị A',TEP[S.f].mau,S.tt,dem('th'),dem('mt')+dem('lr')]]:[['Đơn vị A','','chua']],a=[...l,['Đơn vị B','10','tra',2,3],['Đơn vị C','10','dat',0,0],['Đơn vị C','09','dat',0,0],['Đơn vị D','','chua']],k=a.filter(x=>x[2]==='dat').length,m=a.filter(x=>x[2]==='chua').length;return`<span class="ai">Người xem: cán bộ rà soát</span><h2>${k} báo cáo đã đạt, ${m} đơn vị chưa nộp</h2><p>Nhìn bảng này biết cần nhắc đơn vị nào. Đơn vị A là báo cáo bạn vừa nộp thử.</p><table class="stack"><thead><tr><th>Đơn vị</th><th>Mẫu</th><th>Tình trạng</th><th>Còn thiếu</th><th>Không khớp, cần rõ</th></tr></thead><tbody>${a.map(x=>`<tr><td><b>${x[0]}</b></td><td data-l="Mẫu">${x[1]?'Số '+x[1]:'-'}</td><td data-l="Tình trạng"><span class="tt ${TS[x[2]][1]}">${TS[x[2]][0]}</span></td><td data-l="Còn thiếu">${x[3]??'-'}</td><td data-l="Không khớp, cần rõ">${x[4]??'-'}</td></tr>`).join('')}</tbody></table><div class="hang"><button class="nut chinh" data-di="1">Nộp thử tệp khác</button><button class="nut" data-sk="2">Xem Sáng kiến 2</button></div>`},
+21:()=>`<span class="ai">Người làm: nhân sự chuyên trách (Nhân sự A)</span><h2>Bài trắc nghiệm</h2><p>Đã trả lời <b id="dtl">${S.tl.filter(x=>x!==null).length}</b>/${CH.length} câu. Sáu câu đầu được chọn sẵn, bạn thử trả lời hai câu cuối.</p>${CH.map((c,i)=>`<fieldset><legend><small>${NH[c[0]]}</small>Câu ${i+1}. ${c[1]}</legend>${c[2].map((p,j)=>`<label class="chon"><input type="radio" id="c${i}-${j}" name="c${i}" data-c="${i}" value="${j}"${S.tl[i]===j?' checked':''}>${p}</label>`).join('')}</fieldset>`).join('')}<div class="hang"><button class="nut chinh" data-di="2">Nộp bài</button></div>`,
+22:()=>`<span class="ai">Người làm: người phụ trách đánh giá</span><h2>Chấm phỏng vấn Nhân sự A</h2><p>Kéo thanh để cho điểm từ 0 đến 10. Trong demo, trắc nghiệm tính 60%, phỏng vấn tính 40%.</p>${PV.map((q,i)=>`<div class="pv"><div><h3>${NH[i]}</h3><p>${q}</p></div><label for="p${i}">Điểm <output id="o${i}">${S.pv[i]}</output><input type="range" id="p${i}" data-p="${i}" min="0" max="10" value="${S.pv[i]}"></label></div>`).join('')}<div class="hang"><button class="nut chinh" data-di="3">Xem kết quả</button></div>`,
+23:()=>{const n=diem(),x=xl(n),y=NH.map((_,i)=>i).filter(i=>n[i]<60),bo=S.tl.filter(v=>v===null).length,sai=CH.map((c,i)=>[c,i]).filter(([c,i])=>S.tl[i]!==c[3]);return`<span class="ai">Người xem: Nhân sự A và lãnh đạo</span><h2>Kết quả của Nhân sự A</h2><p>${bo?`Còn ${bo} câu chưa trả lời, đang tính 0 điểm.`:'Đã trả lời đủ các câu.'}</p><div class="kq"><div class="lon"><b>${so(tb(n))}</b>điểm trên 100<strong>${x[0]}</strong><p>Mức tạm dùng: tổng từ 70, mỗi nhóm từ 60.</p></div><div>${NH.map((t,i)=>`<div class="th-b"><div><span>${t}</span><span>${so(n[i])}${n[i]<60?', chưa đạt':''}</span></div><u><i class="${n[i]<60?'yeu':''}" style="width:${n[i]}%"></i></u></div>`).join('')}<p class="mo">Vạch đứng là mức 60 điểm.</p></div></div>
+<section class="dt"><h3>Nên học thêm</h3>${y.length?`<ul>${y.map(i=>`<li><b>${NH[i]}:</b> ${HOC[i]}</li>`).join('')}</ul>`:'<p>Cả bốn nhóm đều đạt, chưa cần học bổ sung.</p>'}</section>${sai.length?`<section class="dt"><h3>Câu cần xem lại</h3><ul>${sai.map(([c,i])=>`<li>Câu ${i+1}. ${c[1]}<br><b>Đáp án đúng:</b> ${c[2][c[3]]}</li>`).join('')}</ul></section>`:''}<div class="hang"><button class="nut" data-di="1">Làm lại bài</button><button class="nut chinh" data-di="4">Xem toàn đơn vị</button></div>`},
+24:()=>{const a=[['Nhân sự A',diem()],...NG],g=NH.map((_,i)=>tb(a.map(p=>p[1][i]))),m=g.indexOf(Math.min(...g));return`<span class="ai">Người xem: lãnh đạo đơn vị</span><h2>Cả đơn vị yếu nhất ở nhóm ${NH[m].toLowerCase()}</h2><p>Điểm trung bình nhóm này là ${so(g[m])}. Ô đỏ là chưa tới 60 điểm, nhìn vào đó để chọn lớp đào tạo.</p><table class="stack"><thead><tr><th>Nhân sự</th>${NH.map(x=>`<th>${x}</th>`).join('')}<th>Tổng</th><th>Xếp loại</th></tr></thead><tbody>${a.map((p,k)=>{const x=xl(p[1]);return`<tr class="${k?'':'toi'}"><td><b>${p[0]}</b></td>${p[1].map((v,i)=>`<td data-l="${NH[i]}" class="${v<60?'yeu':''}">${so(v)}</td>`).join('')}<td data-l="Tổng"><b>${so(tb(p[1]))}</b></td><td data-l="Xếp loại"><span class="tt ${x[1]}">${x[0]}</span></td></tr>`}).join('')}</tbody></table><div class="hang"><button class="nut" data-di="3">Quay lại kết quả</button><button class="nut" data-lai>Làm lại demo từ đầu</button></div>`}};
+const ve=()=>{const b=S.b[S.sk];document.body.dataset.sk=S.sk;for(const t of document.querySelectorAll('.hai button'))t.setAttribute('aria-selected',t.dataset.sk==S.sk);$('#buoc').innerHTML=BUOC[S.sk].map((t,i)=>`<li><button id="b${i+1}" data-di="${i+1}"${b===i+1?' aria-current="step"':''}>${t}</button></li>`).join('');$('#than').innerHTML=V[S.sk*10+b]()};
+const toi=(cuon)=>{ve();try{history.replaceState(null,'','#sk'+S.sk+'-'+S.b[S.sk])}catch{}if(cuon)$('nav').scrollIntoView()};
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t){const s=e.target.closest('summary');if(s){const i=+s.parentNode.dataset.i;S.mo=s.parentNode.open?-1:i}return}const d=t.dataset;
+if(d.sk){S.sk=+d.sk;toi(!t.closest('.hai'))}else if(d.di){S.b[S.sk]=+d.di;toi(1)}else if('loc'in d){S.loc=d.loc;ve();$(`[data-loc="${d.loc}"]`).focus({preventScroll:true})}
+else if(d.tep){S.f=+d.tep;S.tt='cho';S.d={};S.mo=0;S.loc='';ve();$(`[data-tep="${d.tep}"]`).focus({preventScroll:true});$('#nhan').scrollIntoView({block:'nearest'})}else if(d.tt){S.tt=d.tt;S.loc='';S.mo=-1;toi(1)}else if(d.duyet){const i=+d.duyet;S.d[i]={k:$('#k'+i).value,g:$('#g'+i).value.trim()};const n=L().findIndex((_,j)=>j>i&&!S.d[j]&&(!S.loc||kl(j)===S.loc));S.mo=n;ve();const s=n<0?null:$(`[data-i="${n}"] summary`);s?.focus({preventScroll:true})}
+else if('het'in d){L().forEach((l,i)=>S.d[i]??={k:l[2],g:l[5]});S.mo=-1;ve()}else if('lai'in d){const k=S.sk;S=goc();S.sk=k;toi(1)}});
+document.addEventListener('input',e=>{const d=e.target.dataset;if(d.c){S.tl[+d.c]=+e.target.value;$('#dtl').textContent=S.tl.filter(x=>x!==null).length}if(d.p){S.pv[+d.p]=+e.target.value;$('#o'+d.p).textContent=e.target.value}});
+const doc=()=>{const m=/^#sk([12])(?:-([1-4]))?$/.exec(location.hash);if(m){S.sk=+m[1];if(m[2])S.b[S.sk]=Math.min(+m[2],BUOC[S.sk].length)}};
+addEventListener('hashchange',()=>{doc();ve()});
+const h=window.claude?.hot,start=d=>{if(d?.b)S={...goc(),...d};doc();ve()};h?.snapshot?.(()=>S);h?.ready?h.ready(start):start(h?.data);
+}
+</script></body></html>
